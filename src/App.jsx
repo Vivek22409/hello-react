@@ -9,6 +9,9 @@ import About from './pages/About.jsx'
 import Contact from './pages/Contact.jsx'
 import Contribute from './pages/Contribute.jsx'
 import NotFound from './pages/NotFound.jsx'
+import Login from './pages/Login.jsx'
+import ReadingRoom from './pages/ReadingRoom.jsx'
+import RequireAuth from './auth/RequireAuth.jsx'
 
 function App() {
   return (
@@ -22,6 +25,15 @@ function App() {
         <Route path="about" element={<About />} />
         <Route path="contact" element={<Contact />} />
         <Route path="contribute" element={<Contribute />} />
+        <Route path="login" element={<Login />} />
+        <Route
+          path="reading-room"
+          element={
+            <RequireAuth>
+              <ReadingRoom />
+            </RequireAuth>
+          }
+        />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

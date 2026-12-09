@@ -3,6 +3,7 @@ import HeroArt from '../components/HeroArt.jsx'
 import Ornament from '../components/Ornament.jsx'
 import TopicGrid from '../components/TopicGrid.jsx'
 import Newsletter from '../components/Newsletter.jsx'
+import MembersTeaser from '../components/MembersTeaser.jsx'
 import { usePageTitle } from '../usePageTitle.js'
 import { QUOTES } from '../data/quotes.js'
 import { SITE } from '../site.js'
@@ -43,6 +44,8 @@ export default function Home() {
           Read the story →
         </Link>
       </section>
+
+      <MembersTeaser />
 
       <Newsletter />
     </>

@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
-import { Feather, Menu, X } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
+import { Feather, LogIn, Menu, X } from 'lucide-react'
 import { SITE } from '../site.js'
 import { NAV_LINKS } from '../nav.js'
+import { useAuth } from '../auth/useAuth.js'
 
 function Logo() {
   return (
@@ -16,6 +17,28 @@ function Logo() {
 export default function Header() {
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
+  const navigate = useNavigate()
+  const { user, logOut } = useAuth()
+
+  // Go home first, then end the session once we're there. Logging out
+  // first would make a members-only page bounce to /login instead.
+  const logOutWhenHome = useRef(false)
+  const handleLogOut = () => {
+    setOpen(false)
+    if (pathname === '/') {
+      logOut()
+      return
+    }
+    logOutWhenHome.current = true
+    navigate('/')
+  }
+
+  useEffect(() => {
+    if (logOutWhenHome.current && pathname === '/') {
+      logOutWhenHome.current = false
+      logOut()
+    }
+  }, [pathname, logOut])
 
   // Close the menu whenever the page changes.
   useEffect(() => {
@@ -48,6 +71,22 @@ export default function Header() {
         >
           {open ? <X size={22} /> : <Menu size={22} />}
         </button>
+
+        <div className="header-auth">
+          {user ? (
+            <>
+              <span className="header-user">Hi, {user.name.split(' ')[0]}</span>
+              <button type="button" className="button button-small button-ghost" onClick={handleLogOut}>
+                Log out
+              </button>
+            </>
+          ) : (
+            <Link to="/login" className="button button-small">
+              <LogIn size={16} aria-hidden="true" />
+              Log in
+            </Link>
+          )}
+        </div>
       </header>
 
       <nav id="site-menu" className={`menu-overlay${open ? ' is-open' : ''}`} aria-hidden={!open}>
@@ -59,6 +98,17 @@ export default function Header() {
               </NavLink>
             </li>
           ))}
+          <li className="menu-account">
+            {user ? (
+              <button type="button" onClick={handleLogOut} tabIndex={open ? 0 : -1}>
+                Log out
+              </button>
+            ) : (
+              <NavLink to="/login" tabIndex={open ? 0 : -1}>
+                Log in
+              </NavLink>
+            )}
+          </li>
         </ul>
       </nav>
     </>
