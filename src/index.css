@@ -230,6 +230,14 @@ ul {
   backdrop-filter: blur(10px);
 }
 
+/* Hamburger sits in the exact horizontal centre of the header bar. */
+.menu-toggle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
 .logo {
   display: inline-flex;
   align-items: center;
@@ -676,6 +684,23 @@ ul {
 }
 
 /* ---------- Small screens ---------- */
+/* Too narrow for the logo and a centred hamburger on one row:
+   stack them, hamburger on top in the centre, logo centred below. */
+@media (max-width: 560px) {
+  .site-header {
+    flex-direction: column;
+    gap: 0;
+    padding-top: 0.35rem;
+    padding-bottom: 0.6rem;
+  }
+
+  .menu-toggle {
+    position: static;
+    order: -1;
+    transform: none;
+  }
+}
+
 @media (max-width: 720px) {
   .hide-small {
     display: none;

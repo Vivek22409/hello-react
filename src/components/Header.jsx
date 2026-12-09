@@ -37,9 +37,10 @@ export default function Header() {
   return (
     <>
       <header className="site-header">
+        <Logo />
         <button
           type="button"
-          className="icon-button"
+          className="icon-button menu-toggle"
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
           aria-controls="site-menu"
@@ -47,7 +48,6 @@ export default function Header() {
         >
           {open ? <X size={22} /> : <Menu size={22} />}
         </button>
-        <Logo />
       </header>
 
       <nav id="site-menu" className={`menu-overlay${open ? ' is-open' : ''}`} aria-hidden={!open}>
