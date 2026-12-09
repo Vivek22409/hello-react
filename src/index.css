@@ -244,6 +244,7 @@ ul {
 
 .logo svg {
   flex-shrink: 0;
+  color: var(--accent);
 }
 
 .menu-overlay {

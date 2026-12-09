@@ -1,14 +1,13 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { Menu, X } from 'lucide-react'
-import PeacockFeather from './PeacockFeather.jsx'
+import { Feather, Menu, X } from 'lucide-react'
 import { SITE } from '../site.js'
 import { NAV_LINKS } from '../nav.js'
 
 function Logo() {
   return (
     <Link to="/" className="logo" aria-label={`${SITE.name} home`}>
-      <PeacockFeather size={28} />
+      <Feather size={20} strokeWidth={1.75} aria-hidden="true" />
       <span>{SITE.name}</span>
     </Link>
   )
