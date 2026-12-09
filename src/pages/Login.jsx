@@ -1,9 +1,10 @@
 import { useState } from 'react'
-import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
-import Ornament from '../components/Ornament.jsx'
+import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth.js'
 import { usePageTitle } from '../usePageTitle.js'
 
+// Compact, single-card layout so the whole form (including the button)
+// fits on screen without scrolling.
 export default function Login() {
   const { user, signUp, logIn } = useAuth()
   const navigate = useNavigate()
@@ -47,93 +48,77 @@ export default function Login() {
   }
 
   return (
-    <>
-      <section className="page-head">
+    <section className="auth-page">
+      <div className="form-card auth-card">
         <h1>{isSignup ? 'Join the reading room' : 'Welcome back'}</h1>
-        <p className="lead">
+        <p className="auth-lead">
           {isSignup
-            ? 'Create a free account to open the members-only guided readings.'
-            : 'Log in to open the members-only guided readings.'}
+            ? 'Create a free account to open the members-only readings.'
+            : 'Log in to open the members-only readings.'}
         </p>
-      </section>
 
-      <Ornament />
-
-      <section className="section">
-        <div className="form-card">
-          <div className="tabs" role="tablist" aria-label="Log in or create an account">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={!isSignup}
-              className={`tab${!isSignup ? ' is-active' : ''}`}
-              onClick={() => switchMode('login')}
-            >
-              Log in
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={isSignup}
-              className={`tab${isSignup ? ' is-active' : ''}`}
-              onClick={() => switchMode('signup')}
-            >
-              Create account
-            </button>
-          </div>
-
-          <form onSubmit={onSubmit} key={mode}>
-            {isSignup && (
-              <div className="field">
-                <label htmlFor="name">Your name</label>
-                <input id="name" name="name" autoComplete="name" required />
-              </div>
-            )}
-            <div className="field">
-              <label htmlFor="email">Email address</label>
-              <input id="email" name="email" type="email" autoComplete="email" required />
-            </div>
-            <div className="field">
-              <label htmlFor="password">Password</label>
-              <input
-                id="password"
-                name="password"
-                type="password"
-                minLength={6}
-                autoComplete={isSignup ? 'new-password' : 'current-password'}
-                required
-              />
-              {isSignup && <p className="field-hint">At least 6 characters.</p>}
-            </div>
-
-            {error && (
-              <p className="form-error" role="alert">
-                {error}
-              </p>
-            )}
-
-            <button type="submit" className="button" disabled={busy}>
-              {busy ? 'Please wait…' : isSignup ? 'Create account' : 'Log in'}
-            </button>
-
-            <p className="fine-print">
-              Demo login: accounts are saved only in this browser, not on a server. Please don’t use
-              a password you use anywhere else.
-            </p>
-          </form>
+        <div className="tabs" role="tablist" aria-label="Log in or create an account">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={!isSignup}
+            className={`tab${!isSignup ? ' is-active' : ''}`}
+            onClick={() => switchMode('login')}
+          >
+            Log in
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={isSignup}
+            className={`tab${isSignup ? ' is-active' : ''}`}
+            onClick={() => switchMode('signup')}
+          >
+            Create account
+          </button>
         </div>
 
-        <p className="form-switch">
-          {isSignup ? 'Already have an account? ' : 'New here? '}
-          <button type="button" className="text-link as-button" onClick={() => switchMode(isSignup ? 'login' : 'signup')}>
-            {isSignup ? 'Log in' : 'Create a free account'}
+        <form onSubmit={onSubmit} key={mode}>
+          {isSignup && (
+            <div className="field">
+              <label htmlFor="name">Your name</label>
+              <input id="name" name="name" autoComplete="name" required />
+            </div>
+          )}
+          <div className="field">
+            <label htmlFor="email">Email address</label>
+            <input id="email" name="email" type="email" autoComplete="email" required />
+          </div>
+          <div className="field">
+            <label htmlFor="password">
+              Password
+              {isSignup && <span className="label-hint"> (at least 6 characters)</span>}
+            </label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              minLength={6}
+              autoComplete={isSignup ? 'new-password' : 'current-password'}
+              required
+            />
+          </div>
+
+          {error && (
+            <p className="form-error" role="alert">
+              {error}
+            </p>
+          )}
+
+          <button type="submit" className="button auth-submit" disabled={busy}>
+            {busy ? 'Please wait…' : isSignup ? 'Create account' : 'Log in'}
           </button>
-          {' · '}
-          <Link to="/" className="text-link">
-            Back home
-          </Link>
-        </p>
-      </section>
-    </>
+
+          <p className="auth-note">
+            Demo login: accounts are saved only in this browser. Please don’t reuse a real password.
+          </p>
+        </form>
+      </div>
+    </section>
   )
 }
