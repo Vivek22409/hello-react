@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none" stroke="#000" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Mandala, centred in the tile -->
+  <circle cx="80" cy="80" r="5"/>
+  <circle cx="80" cy="80" r="13"/>
+  <g id="big">
+    <path d="M80 67c-6-7-6-15 0-22 6 7 6 15 0 22z"/>
+  </g>
+  <use href="#big" transform="rotate(45 80 80)"/>
+  <use href="#big" transform="rotate(90 80 80)"/>
+  <use href="#big" transform="rotate(135 80 80)"/>
+  <use href="#big" transform="rotate(180 80 80)"/>
+  <use href="#big" transform="rotate(225 80 80)"/>
+  <use href="#big" transform="rotate(270 80 80)"/>
+  <use href="#big" transform="rotate(315 80 80)"/>
+  <g id="small">
+    <path d="M80 67c-3-4-3-8 0-12 3 4 3 8 0 12z" transform="rotate(22.5 80 80)"/>
+  </g>
+  <use href="#small" transform="rotate(45 80 80)"/>
+  <use href="#small" transform="rotate(90 80 80)"/>
+  <use href="#small" transform="rotate(135 80 80)"/>
+  <use href="#small" transform="rotate(180 80 80)"/>
+  <use href="#small" transform="rotate(225 80 80)"/>
+  <use href="#small" transform="rotate(270 80 80)"/>
+  <use href="#small" transform="rotate(315 80 80)"/>
+  <circle cx="80" cy="80" r="40" stroke-dasharray="1.5 5"/>
+  <!-- Little four-petal flowers on the corners -->
+  <g id="corner">
+    <path d="M0 -9c-3 3-3 6 0 9 3-3 3-6 0-9z M0 9c-3-3-3-6 0-9 3 3 3 6 0 9z M-9 0c3-3 6-3 9 0-3 3-6 3-9 0z M9 0c-3-3-6-3-9 0 3 3 6 3 9 0z"/>
+  </g>
+  <use href="#corner" x="160"/>
+  <use href="#corner" y="160"/>
+  <use href="#corner" x="160" y="160"/>
+</svg>

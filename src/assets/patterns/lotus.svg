@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none" stroke="#000" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Lotus on water, centred in the tile -->
+  <path d="M80 56c-7 9-7 22 0 32 7-10 7-23 0-32z"/>
+  <path d="M80 88c-3-12-12-21-24-23 1 12 10 21 24 23z"/>
+  <path d="M80 88c3-12 12-21 24-23-1 12-10 21-24 23z"/>
+  <path d="M80 88c-11-4-22-2-30 6 10 4 21 2 30-6z"/>
+  <path d="M80 88c11-4 22-2 30 6-10 4-21 2-30-6z"/>
+  <path d="M60 98c7 3 13 3 20 0 7 3 13 3 20 0"/>
+  <path d="M68 104c4 2 8 2 12 0 4 2 8 2 12 0"/>
+  <!-- Small rosettes on the tile corners (they join up when the tile repeats) -->
+  <g>
+    <circle cx="0" cy="0" r="4"/><circle cx="160" cy="0" r="4"/><circle cx="0" cy="160" r="4"/><circle cx="160" cy="160" r="4"/>
+    <circle cx="0" cy="0" r="11" stroke-dasharray="2 4"/><circle cx="160" cy="0" r="11" stroke-dasharray="2 4"/>
+    <circle cx="0" cy="160" r="11" stroke-dasharray="2 4"/><circle cx="160" cy="160" r="11" stroke-dasharray="2 4"/>
+  </g>
+  <!-- Dots between motifs -->
+  <g fill="#000" stroke="none">
+    <circle cx="80" cy="0" r="1.6"/><circle cx="80" cy="160" r="1.6"/><circle cx="0" cy="80" r="1.6"/><circle cx="160" cy="80" r="1.6"/>
+  </g>
+</svg>

@@ -1678,3 +1678,48 @@ ul {
     font-size: 0.8rem;
   }
 }
+
+/* =========================================================
+   Printed background: a faint block-print motif behind each page
+   (mandala, lotus, bodhi leaf or diya - see PageBackground.jsx)
+   ========================================================= */
+:root {
+  --pattern-ink: #2f7fc1;
+  --pattern-opacity: 0.11;
+  --pattern-size: 180px;
+}
+
+:root[data-theme='dark'] {
+  --pattern-ink: #6db3ee;
+  --pattern-opacity: 0.08;
+}
+
+.page-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--pattern-ink);
+  opacity: var(--pattern-opacity);
+  -webkit-mask-image: var(--pattern), radial-gradient(ellipse at center, transparent 0%, #000 75%);
+  mask-image: var(--pattern), radial-gradient(ellipse at center, transparent 0%, #000 75%);
+  -webkit-mask-size: var(--pattern-size), 100% 100%;
+  mask-size: var(--pattern-size), 100% 100%;
+  -webkit-mask-repeat: repeat, no-repeat;
+  mask-repeat: repeat, no-repeat;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  animation: page-bg-in 0.6s ease;
+}
+
+@keyframes page-bg-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  :root {
+    --pattern-size: 130px;
+  }
+}

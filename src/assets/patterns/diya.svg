@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none" stroke="#000" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Diya (oil lamp) with its flame -->
+  <path d="M80 86c-7-6-7-15 0-25 7 10 7 19 0 25z"/>
+  <path d="M80 82c-2-3-2-7 0-11 2 4 2 8 0 11z"/>
+  <path d="M56 90h48"/>
+  <path d="M56 90c3 11 13 16 24 16s21-5 24-16"/>
+  <path d="M104 90l8-5"/>
+  <path d="M72 106l-3 6h22l-3-6"/>
+  <!-- Soft rays of light -->
+  <path d="M80 52v-6"/>
+  <path d="M66 57l-4-4"/>
+  <path d="M94 57l4-4"/>
+  <path d="M61 70h-6"/>
+  <path d="M99 70h6"/>
+  <!-- Stars on the corners and edges -->
+  <g id="star">
+    <path d="M0 -6v12M-6 0h12M-3.5 -3.5l7 7M3.5 -3.5l-7 7"/>
+  </g>
+  <use href="#star" x="160"/>
+  <use href="#star" y="160"/>
+  <use href="#star" x="160" y="160"/>
+  <g fill="#000" stroke="none">
+    <circle cx="80" cy="0" r="1.5"/><circle cx="80" cy="160" r="1.5"/><circle cx="0" cy="80" r="1.5"/><circle cx="160" cy="80" r="1.5"/>
+  </g>
+</svg>
