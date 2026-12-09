@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
-import { Feather, LogIn, Menu, X } from 'lucide-react'
+import { Feather, LogIn, Menu, Moon, Sun, X } from 'lucide-react'
 import { SITE } from '../site.js'
 import { NAV_LINKS } from '../nav.js'
 import { useAuth } from '../auth/useAuth.js'
+import { useTheme } from '../useTheme.js'
 
 function Logo() {
   return (
@@ -19,6 +20,8 @@ export default function Header() {
   const { pathname } = useLocation()
   const navigate = useNavigate()
   const { user, logOut } = useAuth()
+  const [theme, toggleTheme] = useTheme()
+  const isDark = theme === 'dark'
 
   // Go home first, then end the session once we're there. Logging out
   // first would make a members-only page bounce to /login instead.
@@ -73,6 +76,16 @@ export default function Header() {
           <span className="menu-label" aria-hidden="true">
             {open ? 'Close' : 'Menu'}
           </span>
+        </button>
+
+        <button
+          type="button"
+          className="theme-toggle"
+          aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+          title={isDark ? 'Light mode' : 'Dark mode'}
+          onClick={toggleTheme}
+        >
+          {isDark ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
         </button>
 
         <div className="header-auth">

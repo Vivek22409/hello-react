@@ -9,12 +9,48 @@
   --accent-soft: #cfe5f8;
   --line: #d4e5f4;
   --shadow: 0 18px 40px rgba(15, 42, 68, 0.08);
+  --on-ink: #ffffff; /* text on dark buttons */
+  --chip-hover: #b7d8f4;
+  --header-bg: rgba(244, 249, 254, 0.85);
+  --error-bg: #fdecec;
+  --error-ink: #8a1f1f;
+  color-scheme: light;
 
   --font-display: 'Instrument Sans', 'Trebuchet MS', sans-serif;
   --font-body: 'Crimson Text', Georgia, serif;
 
   --max: 1120px;
   --radius: 14px;
+}
+
+/* Dark mode: a deep night-blue version of the same theme. */
+:root[data-theme='dark'] {
+  --bg: #0c1826;
+  --surface: #12243a;
+  --surface-soft: #18304a;
+  --ink: #e4eef8;
+  --ink-soft: #9fb5ca;
+  --accent: #6db3ee;
+  --accent-soft: #24466a;
+  --line: #233d58;
+  --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  --on-ink: #0c1826;
+  --chip-hover: #2d5680;
+  --header-bg: rgba(12, 24, 38, 0.85);
+  --error-bg: #3a1d24;
+  --error-ink: #f5b5b5;
+  color-scheme: dark;
+}
+
+/* Soften the light hero illustration on a dark page. */
+:root[data-theme='dark'] .hero-art {
+  opacity: 0.85;
+}
+
+body,
+.site-header,
+.menu-overlay {
+  transition: background-color 0.25s, color 0.25s;
 }
 
 * {
@@ -95,7 +131,7 @@ ul {
   border: 0;
   border-radius: 999px;
   background: var(--ink);
-  color: #fff;
+  color: var(--on-ink);
   font-family: var(--font-display);
   font-size: 0.8rem;
   font-weight: 600;
@@ -184,7 +220,7 @@ ul {
 }
 
 .chip:hover {
-  background: #b7d8f4;
+  background: var(--chip-hover);
 }
 
 /* ---------- Ornament divider ---------- */
@@ -226,7 +262,7 @@ ul {
   align-items: center;
   gap: 0.5rem;
   padding: 0.85rem clamp(0.5rem, 2vw, 1.25rem);
-  background: rgba(244, 249, 254, 0.85);
+  background: var(--header-bg);
   backdrop-filter: blur(10px);
 }
 
@@ -261,6 +297,9 @@ ul {
   z-index: 20;
   display: grid;
   place-items: center;
+  /* leave room for the sticky header; scroll if a very short screen needs it */
+  padding: 5.5rem 1rem 1.5rem;
+  overflow-y: auto;
   background: var(--bg);
   opacity: 0;
   visibility: hidden;
@@ -280,7 +319,9 @@ ul {
   display: inline-block;
   padding: 0.3rem 0;
   font-family: var(--font-display);
-  font-size: clamp(2rem, 6vw, 3.25rem);
+  /* shrinks on short screens too, so all links fit without scrolling */
+  font-size: clamp(1.6rem, min(6vw, 5.5vh), 3.25rem);
+  line-height: 1.25;
   letter-spacing: -0.02em;
   text-decoration: none;
   color: var(--ink-soft);
@@ -310,7 +351,8 @@ ul {
   border: 0;
   background: none;
   font-family: var(--font-display);
-  font-size: clamp(2rem, 6vw, 3.25rem);
+  font-size: clamp(1.6rem, min(6vw, 5.5vh), 3.25rem);
+  line-height: 1.25;
   letter-spacing: -0.02em;
   color: var(--ink-soft);
   cursor: pointer;
@@ -390,8 +432,8 @@ ul {
   margin: 0 0 1rem;
   padding: 0.75rem 1rem;
   border-radius: 10px;
-  background: #fdecec;
-  color: #8a1f1f;
+  background: var(--error-bg);
+  color: var(--error-ink);
 }
 
 /* Compact login card: everything fits on one screen without scrolling. */
@@ -733,7 +775,8 @@ ul {
 
 .quote-text {
   margin: 0;
-  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-size: calc(clamp(1.5rem, 3vw, 2.1rem) * var(--verse-scale, 1));
+  transition: font-size 0.2s;
   line-height: 1.45;
   text-wrap: balance;
 }
@@ -1223,7 +1266,7 @@ ul {
 
 .filter-chip.is-active {
   background: var(--ink);
-  color: #fff;
+  color: var(--on-ink);
 }
 
 .filter-chip.is-active:hover {
@@ -1428,5 +1471,210 @@ ul {
 
   .nav-step-label {
     display: none;
+  }
+}
+
+/* =========================================================
+   Dark mode toggle, favourites, verse tools, breadcrumbs
+   ========================================================= */
+
+/* Moon / sun button, just left of Log in */
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  margin-left: auto;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.3s;
+}
+
+.theme-toggle:hover {
+  background: var(--surface-soft);
+  transform: rotate(-15deg);
+}
+
+.theme-toggle + .header-auth {
+  margin-left: 0.6rem;
+}
+
+/* Cards with a heart in the corner */
+.quote-card-wrap {
+  position: relative;
+}
+
+.quote-card-wrap .quote-card {
+  height: 100%;
+}
+
+.card-fav {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.card-fav:hover {
+  background: var(--surface-soft);
+  color: var(--accent);
+}
+
+.card-fav.is-saved {
+  color: #e0526b;
+}
+
+.card-fav:active {
+  transform: scale(0.85);
+}
+
+/* Row of small actions under a verse */
+.verse-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 2rem auto 0;
+}
+
+.tool-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 38px;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.tool-button:hover:not(:disabled) {
+  background: var(--surface-soft);
+  border-color: var(--accent-soft);
+}
+
+.tool-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.tool-button.is-saved {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.tool-button.is-saved svg[fill='currentColor'] {
+  color: #e0526b;
+}
+
+.tool-button.icon-only {
+  padding: 0.4rem 0.6rem;
+}
+
+.tool-group {
+  display: inline-flex;
+}
+
+.tool-group .tool-button:first-child {
+  border-radius: 999px 0 0 999px;
+}
+
+.tool-group .tool-button:last-child {
+  margin-left: -1px;
+  border-radius: 0 999px 999px 0;
+}
+
+/* Surprise me on the Verses page */
+.surprise {
+  margin-top: 1.25rem;
+}
+
+/* Favourites empty state */
+.empty-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 0.5rem;
+  border-radius: 50%;
+  background: var(--surface-soft);
+  color: var(--accent);
+}
+
+.empty-state p svg {
+  vertical-align: -2px;
+  color: #e0526b;
+}
+
+/* Breadcrumbs: Home › Topics › Knowledge */
+.breadcrumbs {
+  max-width: var(--max);
+  margin: 1.25rem auto 0;
+  padding: 0 clamp(1rem, 4vw, 2rem);
+}
+
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.breadcrumbs li + li::before {
+  content: '›';
+  margin-right: 0.35rem;
+}
+
+.breadcrumbs a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+  text-decoration: underline;
+}
+
+.breadcrumbs + .page-head.compact {
+  padding-top: 1rem;
+}
+
+@media (max-width: 560px) {
+  /* Moon/sun goes to the top-left corner, mirroring Log in on the right */
+  .theme-toggle {
+    position: absolute;
+    top: 0.45rem;
+    left: 0.6rem;
+    width: 34px;
+    height: 34px;
+    margin: 0;
+  }
+
+  .tool-button {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.8rem;
   }
 }

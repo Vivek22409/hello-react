@@ -11,6 +11,7 @@ import Contribute from './pages/Contribute.jsx'
 import NotFound from './pages/NotFound.jsx'
 import Login from './pages/Login.jsx'
 import ReadingRoom from './pages/ReadingRoom.jsx'
+import Favorites from './pages/Favorites.jsx'
 import RequireAuth from './auth/RequireAuth.jsx'
 
 function App() {
@@ -22,6 +23,7 @@ function App() {
         <Route path="quote/:slug" element={<Quote />} />
         <Route path="topics" element={<Topics />} />
         <Route path="topics/:slug" element={<Topic />} />
+        <Route path="favorites" element={<Favorites />} />
         <Route path="about" element={<About />} />
         <Route path="contact" element={<Contact />} />
         <Route path="contribute" element={<Contribute />} />

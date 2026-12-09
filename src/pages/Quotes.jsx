@@ -1,9 +1,9 @@
-import { useSearchParams } from 'react-router-dom'
-import { Search, X } from 'lucide-react'
+import { useNavigate, useSearchParams } from 'react-router-dom'
+import { Search, Shuffle, X } from 'lucide-react'
 import QuoteCard from '../components/QuoteCard.jsx'
 import { usePageTitle } from '../usePageTitle.js'
 import { QUOTES } from '../data/quotes.js'
-import { COLLECTIONS, collectionOf, plain } from '../data/collections.js'
+import { COLLECTIONS, collectionOf, plain, randomVerse } from '../data/collections.js'
 
 // All verses, with a search box and filter chips by source text.
 // The search and filter live in the URL (?q=…&from=…) so the back button
@@ -11,6 +11,7 @@ import { COLLECTIONS, collectionOf, plain } from '../data/collections.js'
 export default function Quotes() {
   usePageTitle('All verses')
   const [params, setParams] = useSearchParams()
+  const navigate = useNavigate()
   const query = params.get('q') || ''
   const from = params.get('from') || ''
 
@@ -36,6 +37,10 @@ export default function Quotes() {
       <section className="page-head compact">
         <h1>All verses</h1>
         <p className="lead">Search by a word, or pick a text to narrow the list.</p>
+        <button type="button" className="button button-small button-ghost surprise" onClick={() => navigate(`/quote/${randomVerse().slug}`)}>
+          <Shuffle size={16} aria-hidden="true" />
+          Surprise me
+        </button>
       </section>
 
       <section className="section">

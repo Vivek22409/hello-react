@@ -4,6 +4,9 @@ import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { usePageTitle } from '../usePageTitle.js'
 import { QUOTES } from '../data/quotes.js'
 import { getTopic } from '../data/topics.js'
+import { useTextSize } from '../useTextSize.js'
+import VerseTools from '../components/VerseTools.jsx'
+import { copyText } from '../copyText.js'
 import NotFound from './NotFound.jsx'
 
 export default function Quote() {
@@ -12,6 +15,7 @@ export default function Quote() {
   const index = QUOTES.findIndex((q) => q.slug === slug)
   const quote = QUOTES[index]
   const [shared, setShared] = useState(false)
+  const textSize = useTextSize()
   usePageTitle(quote ? `From ${quote.author}` : 'Not found')
 
   const prev = QUOTES[(index - 1 + QUOTES.length) % QUOTES.length]
@@ -41,9 +45,10 @@ export default function Quote() {
         await navigator.share({ title: `From ${quote.author}`, text: quote.text, url })
         return
       }
-      await navigator.clipboard.writeText(url)
-      setShared(true)
-      setTimeout(() => setShared(false), 2000)
+      if (await copyText(url)) {
+        setShared(true)
+        setTimeout(() => setShared(false), 2000)
+      }
     } catch {
       // The person closed the share sheet; nothing to do.
     }
@@ -66,7 +71,7 @@ export default function Quote() {
         </span>
       )}
 
-      <figure>
+      <figure style={{ '--verse-scale': textSize.scale }}>
         <blockquote className="quote-text">{quote.text}</blockquote>
         {quote.original && <p className="quote-original">{quote.original}</p>}
         <figcaption className="quote-meta">
@@ -75,6 +80,8 @@ export default function Quote() {
           <span>{quote.source}</span>
         </figcaption>
       </figure>
+
+      <VerseTools quote={quote} textSize={textSize} />
 
       <div className="quote-topics">
         <p className="eyebrow">· · · Topics · · ·</p>

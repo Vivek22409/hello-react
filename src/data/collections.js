@@ -45,3 +45,9 @@ export const plain = (s) =>
     .normalize('NFD')
     .replace(/[̀-ͯ]/g, '')
     .toLowerCase()
+
+// A random verse, never the one you are already reading.
+export function randomVerse(exceptSlug) {
+  const pool = QUOTES.filter((q) => q.slug !== exceptSlug)
+  return pool[Math.floor(Math.random() * pool.length)]
+}

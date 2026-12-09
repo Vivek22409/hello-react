@@ -1,4 +1,4 @@
-import { useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import QuoteCard from '../components/QuoteCard.jsx'
 import TopicGrid from '../components/TopicGrid.jsx'
 import Newsletter from '../components/Newsletter.jsx'
@@ -16,7 +16,19 @@ export default function Topic() {
   const quotes = quotesForTopic(slug)
   return (
     <>
-      <section className="page-head">
+      <nav className="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li>
+            <Link to="/">Home</Link>
+          </li>
+          <li>
+            <Link to="/topics">Topics</Link>
+          </li>
+          <li aria-current="page">{topic.name}</li>
+        </ol>
+      </nav>
+
+      <section className="page-head compact">
         <h1>Verses on {topic.name}</h1>
         <p className="lead">{topic.blurb}</p>
       </section>
