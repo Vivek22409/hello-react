@@ -18,7 +18,7 @@ export default function Home() {
           <br className="hide-small" /> your next good book
         </h1>
         <p className="lead">
-          A small, hand-picked library of quotes from philosophers, poets, scientists and makers,
+          Verses from the Bhagavad Gita, the Upanishads, the Vedas, the Dhammapada, Kabir and more,
           sorted by the ideas they help us live with.
         </p>
         <Link to={`/quote/${QUOTES[0].slug}`} className="button">

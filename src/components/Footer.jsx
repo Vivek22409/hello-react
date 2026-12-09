@@ -34,7 +34,7 @@ export default function Footer() {
             Built with React and Vite. Type set in Crimson Text and Instrument Sans.
           </p>
           <p className="fine-print">
-            © {new Date().getFullYear()} {SITE.name}. Quotes belong to their authors.
+            © {new Date().getFullYear()} {SITE.name}. English renderings made from the original texts.
           </p>
         </div>
 

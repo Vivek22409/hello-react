@@ -467,6 +467,13 @@ ul {
   text-wrap: balance;
 }
 
+.quote-original {
+  margin: 1.25rem 0 0;
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--accent);
+}
+
 .quote-meta {
   display: flex;
   flex-wrap: wrap;

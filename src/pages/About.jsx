@@ -8,18 +8,18 @@ import { SITE } from '../site.js'
 const VALUES = [
   {
     icon: Feather,
-    title: 'Chosen by hand',
-    text: 'No feeds and no generated filler. Every line is read, checked and picked by a person.',
+    title: 'Beside the original',
+    text: 'Every English rendering is shown with the original line, so you can hear the verse as it was first spoken.',
   },
   {
     icon: BookOpen,
     title: 'Back to the source',
-    text: 'Each quote names its author and where it comes from, so you can go and read the whole book.',
+    text: 'Each verse names its text, chapter and verse, so you can go and read the whole of it.',
   },
   {
     icon: Sprout,
     title: 'Small on purpose',
-    text: 'A collection you can actually finish, growing slowly, one good line at a time.',
+    text: 'A collection you can actually finish, growing slowly, one verse at a time.',
   },
 ]
 
@@ -30,8 +30,8 @@ export default function About() {
       <section className="page-head">
         <h1>What is {SITE.name}?</h1>
         <p className="lead">
-          A quiet corner of the internet for words that have lasted, from people who lived long
-          before us and some who are still writing today.
+          A quiet corner of the internet for India’s timeless wisdom: verses from the Gita, the
+          Upanishads, the Vedas, the Buddha, Tiruvalluvar, Kabir and Guru Nanak.
         </p>
       </section>
 
@@ -40,14 +40,14 @@ export default function About() {
       <section className="section narrow">
         <h2>The story</h2>
         <p className="prose">
-          It began with a habit: copying a sentence from a book into a notebook whenever it made
-          me stop and read it twice. After a few years the notebook was full, and it felt wrong to
-          keep it on a shelf.
+          These texts were sung, memorised and passed down for thousands of years before they
+          were ever written. They still speak plainly about work, love, fear, change and the
+          search for what lasts.
         </p>
         <p className="prose">
-          {SITE.name} is that notebook, opened up. It is organised by topic so you can find the
-          right words for the day you are having, and every quote points back to its source so you
-          can find your next good book.
+          {SITE.name} gathers short verses from them and sorts them by topic, so you can find the
+          right words for the day you are having. Every verse points back to its source, so you
+          can go and read the whole text.
         </p>
       </section>
 

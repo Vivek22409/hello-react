@@ -11,7 +11,7 @@ export default function Quote() {
   const index = QUOTES.findIndex((q) => q.slug === slug)
   const quote = QUOTES[index]
   const [shared, setShared] = useState(false)
-  usePageTitle(quote ? `Quote by ${quote.author}` : 'Not found')
+  usePageTitle(quote ? `From ${quote.author}` : 'Not found')
   if (!quote) return <NotFound />
 
   const prev = QUOTES[(index - 1 + QUOTES.length) % QUOTES.length]
@@ -22,7 +22,7 @@ export default function Quote() {
     const url = window.location.href
     try {
       if (navigator.share) {
-        await navigator.share({ title: `Quote by ${quote.author}`, text: quote.text, url })
+        await navigator.share({ title: `From ${quote.author}`, text: quote.text, url })
         return
       }
       await navigator.clipboard.writeText(url)
@@ -43,6 +43,7 @@ export default function Quote() {
 
       <figure>
         <blockquote className="quote-text">{quote.text}</blockquote>
+        {quote.original && <p className="quote-original">{quote.original}</p>}
         <figcaption className="quote-meta">
           <span>{quote.author}</span>
           <span aria-hidden="true">・</span>
