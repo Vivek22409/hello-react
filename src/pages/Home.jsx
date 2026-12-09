@@ -4,6 +4,7 @@ import Ornament from '../components/Ornament.jsx'
 import TopicGrid from '../components/TopicGrid.jsx'
 import Newsletter from '../components/Newsletter.jsx'
 import MembersTeaser from '../components/MembersTeaser.jsx'
+import VerseOfTheDay from '../components/VerseOfTheDay.jsx'
 import { usePageTitle } from '../usePageTitle.js'
 import { QUOTES } from '../data/quotes.js'
 import { SITE } from '../site.js'
@@ -15,30 +16,38 @@ export default function Home() {
       <section className="hero">
         <HeroArt />
         <h1>
-          Collect quiet words &amp; find
-          <br className="hide-small" /> your next good book
+          Timeless wisdom
+          <br className="hide-small" /> for everyday life
         </h1>
         <p className="lead">
-          Verses from the Bhagavad Gita, the Upanishads, the Vedas, the Dhammapada, Kabir and more,
-          sorted by the ideas they help us live with.
+          {QUOTES.length} short verses from the Bhagavad Gita, the Upanishads, the Vedas, the
+          Dhammapada, Kabir and more, sorted by the ideas they help us live with.
         </p>
-        <Link to={`/quote/${QUOTES[0].slug}`} className="button">
-          Start reading
-        </Link>
+        <div className="button-row">
+          <Link to="/topics" className="button">
+            Browse by topic
+          </Link>
+          <Link to="/quotes" className="button button-ghost">
+            See all verses
+          </Link>
+        </div>
       </section>
+
+      <VerseOfTheDay />
 
       <Ornament />
 
       <section className="section">
-        <h2 className="section-title">Discover quotes by topic</h2>
+        <h2 className="section-title">Find verses by topic</h2>
         <TopicGrid />
       </section>
 
       <section className="section narrow">
         <h2>The story of {SITE.name}</h2>
         <p className="prose">
-          {SITE.name} started as a notebook of lines worth rereading. Every quote here is chosen
-          by a person, not a feed, and kept short enough to carry with you for the rest of the day.
+          These texts were passed down for thousands of years before they were written. {SITE.name}{' '}
+          gathers short verses from them, shows each beside its original line, and points back to
+          the chapter and verse so you can read further.
         </p>
         <Link to="/about" className="text-link">
           Read the story →

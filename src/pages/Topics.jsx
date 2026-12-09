@@ -8,7 +8,7 @@ export default function Topics() {
   return (
     <>
       <section className="page-head">
-        <h1>Explore quotes by topic</h1>
+        <h1>Explore verses by topic</h1>
         <p className="lead">Twelve ideas to wander through. Pick whichever one you need today.</p>
       </section>
       <Ornament />

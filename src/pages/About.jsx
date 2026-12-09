@@ -69,7 +69,7 @@ export default function About() {
       <section className="section narrow center">
         <p className="prose">Know a line that belongs here?</p>
         <Link to="/contribute" className="button">
-          Suggest a quote
+          Suggest a verse
         </Link>
       </section>
 

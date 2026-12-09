@@ -63,13 +63,16 @@ export default function Header() {
         <Logo />
         <button
           type="button"
-          className="icon-button menu-toggle"
+          className="menu-toggle"
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
           aria-controls="site-menu"
           onClick={() => setOpen((o) => !o)}
         >
-          {open ? <X size={22} /> : <Menu size={22} />}
+          {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+          <span className="menu-label" aria-hidden="true">
+            {open ? 'Close' : 'Menu'}
+          </span>
         </button>
 
         <div className="header-auth">

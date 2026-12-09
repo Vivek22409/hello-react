@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { TOPICS } from '../data/topics.js'
+import { quotesForTopic } from '../data/quotes.js'
 
 export default function TopicGrid({ exclude }) {
   const topics = exclude ? TOPICS.filter((t) => t.slug !== exclude) : TOPICS
@@ -7,6 +8,7 @@ export default function TopicGrid({ exclude }) {
     <ul className="topic-grid">
       {topics.map((topic) => {
         const Icon = topic.icon
+        const count = quotesForTopic(topic.slug).length
         return (
           <li key={topic.slug}>
             <Link to={`/topics/${topic.slug}`} className="topic-tile">
@@ -14,6 +16,9 @@ export default function TopicGrid({ exclude }) {
               <span>
                 <span className="topic-on">On </span>
                 {topic.name}
+              </span>
+              <span className="topic-count">
+                {count} {count === 1 ? 'verse' : 'verses'}
               </span>
             </Link>
           </li>

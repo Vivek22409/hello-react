@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
+import { Eye, EyeOff } from 'lucide-react'
 import { useAuth } from '../auth/useAuth.js'
 import { usePageTitle } from '../usePageTitle.js'
 
@@ -12,6 +13,7 @@ export default function Login() {
   const [mode, setMode] = useState('login') // 'login' | 'signup'
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  const [showPassword, setShowPassword] = useState(false)
   usePageTitle(mode === 'login' ? 'Log in' : 'Create account')
 
   // Where to go after logging in: the members-only page they tried to open,
@@ -94,14 +96,25 @@ export default function Login() {
               Password
               {isSignup && <span className="label-hint"> (at least 6 characters)</span>}
             </label>
-            <input
-              id="password"
-              name="password"
-              type="password"
-              minLength={6}
-              autoComplete={isSignup ? 'new-password' : 'current-password'}
-              required
-            />
+            <div className="password-field">
+              <input
+                id="password"
+                name="password"
+                type={showPassword ? 'text' : 'password'}
+                minLength={6}
+                autoComplete={isSignup ? 'new-password' : 'current-password'}
+                required
+              />
+              <button
+                type="button"
+                className="password-toggle"
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                aria-pressed={showPassword}
+                onClick={() => setShowPassword((s) => !s)}
+              >
+                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+              </button>
+            </div>
           </div>
 
           {error && (

@@ -19,7 +19,7 @@ export default function Newsletter() {
         </span>
         <h2>The letters</h2>
         <p>
-          Every Friday evening, a short note with the week’s new quotes, so you can slow down and
+          Every Friday evening, a short note with the week’s new verses, so you can slow down and
           read them in your own time.
         </p>
         {done ? (

@@ -10,14 +10,14 @@ import NotFound from './NotFound.jsx'
 export default function Topic() {
   const { slug } = useParams()
   const topic = getTopic(slug)
-  usePageTitle(topic ? `Quotes on ${topic.name}` : 'Not found')
+  usePageTitle(topic ? `Verses on ${topic.name}` : 'Not found')
   if (!topic) return <NotFound />
 
   const quotes = quotesForTopic(slug)
   return (
     <>
       <section className="page-head">
-        <h1>Quotes on {topic.name}</h1>
+        <h1>Verses on {topic.name}</h1>
         <p className="lead">{topic.blurb}</p>
       </section>
 

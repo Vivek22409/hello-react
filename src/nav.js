@@ -1,6 +1,6 @@
 export const NAV_LINKS = [
   { to: '/', label: 'Home' },
-  { to: '/quotes', label: 'Quotes' },
+  { to: '/quotes', label: 'Verses' },
   { to: '/topics', label: 'Topics' },
   { to: '/reading-room', label: 'Reading room' },
   { to: '/about', label: 'About' },
