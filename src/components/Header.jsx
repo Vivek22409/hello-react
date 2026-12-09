@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { Feather, Menu, X } from 'lucide-react'
 import { SITE } from '../site.js'
@@ -16,18 +16,30 @@ function Logo() {
 export default function Header() {
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
+  const openButtonRef = useRef(null)
+  const closeButtonRef = useRef(null)
+  const wasOpen = useRef(false)
 
   // Close the menu whenever the page changes.
   useEffect(() => {
     setOpen(false)
   }, [pathname])
 
-  // Lock page scroll and allow Escape to close while the menu is open.
+  // While open: lock page scroll, close on Escape, and move focus into the menu.
+  // When it closes, put focus back on the hamburger button.
   useEffect(() => {
-    if (!open) return
-    const onKey = (e) => e.key === 'Escape' && setOpen(false)
+    if (!open) {
+      if (wasOpen.current) openButtonRef.current?.focus()
+      wasOpen.current = false
+      return
+    }
+    wasOpen.current = true
+    const onKey = (e) => {
+      if (e.key === 'Escape') setOpen(false)
+    }
     document.body.style.overflow = 'hidden'
     window.addEventListener('keydown', onKey)
+    closeButtonRef.current?.focus()
     return () => {
       document.body.style.overflow = ''
       window.removeEventListener('keydown', onKey)
@@ -37,29 +49,56 @@ export default function Header() {
   return (
     <>
       <header className="site-header">
-        <Logo />
         <button
+          ref={openButtonRef}
           type="button"
           className="icon-button"
-          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-label="Open menu"
           aria-expanded={open}
           aria-controls="site-menu"
-          onClick={() => setOpen((o) => !o)}
+          onClick={() => setOpen(true)}
         >
-          {open ? <X size={22} /> : <Menu size={22} />}
+          <Menu size={22} />
         </button>
+        <Logo />
       </header>
 
-      <nav id="site-menu" className={`menu-overlay${open ? ' is-open' : ''}`} aria-hidden={!open}>
+      <div
+        className={`menu-backdrop${open ? ' is-open' : ''}`}
+        onClick={() => setOpen(false)}
+        aria-hidden="true"
+      />
+
+      <nav
+        id="site-menu"
+        className={`menu-drawer${open ? ' is-open' : ''}`}
+        aria-label="Main menu"
+        inert={!open}
+      >
+        <div className="menu-drawer-head">
+          <button
+            ref={closeButtonRef}
+            type="button"
+            className="icon-button"
+            aria-label="Close menu"
+            onClick={() => setOpen(false)}
+          >
+            <X size={22} />
+          </button>
+          <Logo />
+        </div>
+
         <ul>
           {NAV_LINKS.map((l) => (
             <li key={l.to}>
-              <NavLink to={l.to} end={l.to === '/'} tabIndex={open ? 0 : -1}>
+              <NavLink to={l.to} end={l.to === '/'}>
                 {l.label}
               </NavLink>
             </li>
           ))}
         </ul>
+
+        <p className="menu-drawer-foot">{SITE.tagline}</p>
       </nav>
     </>
   )
