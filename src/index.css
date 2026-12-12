@@ -1723,3 +1723,63 @@ ul {
     --pattern-size: 130px;
   }
 }
+
+/* ---------- Header links in a row (wide screens only) ---------- */
+.header-nav {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .header-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.15rem;
+    margin-left: 1rem;
+  }
+
+  .header-nav a {
+    padding: 0.4rem 0.65rem;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    white-space: nowrap;
+    text-decoration: none;
+    color: var(--ink-soft);
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .header-nav a:hover {
+    background: var(--surface-soft);
+    color: var(--ink);
+  }
+
+  .header-nav a.active {
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+
+  /* The row replaces the Menu button and its full-screen menu. */
+  .menu-toggle,
+  .menu-overlay {
+    display: none;
+  }
+
+  .logo,
+  .header-user {
+    white-space: nowrap;
+  }
+
+  /* A long first name is shortened instead of squeezing the links. */
+  .header-user {
+    max-width: 9rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+/* Smaller laptops: drop the "Hi, name" greeting so every link fits. */
+@media (min-width: 1100px) and (max-width: 1299px) {
+  .header-user {
+    display: none;
+  }
+}

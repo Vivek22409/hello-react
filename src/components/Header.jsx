@@ -48,6 +48,17 @@ export default function Header() {
     setOpen(false)
   }, [pathname])
 
+  // Close the menu if the window is widened to where the links show in a row
+  // (same width as the .header-nav media query in index.css).
+  useEffect(() => {
+    const wide = window.matchMedia('(min-width: 1100px)')
+    const onChange = (e) => {
+      if (e.matches) setOpen(false)
+    }
+    wide.addEventListener('change', onChange)
+    return () => wide.removeEventListener('change', onChange)
+  }, [])
+
   // Lock page scroll and allow Escape to close while the menu is open.
   useEffect(() => {
     if (!open) return
@@ -64,6 +75,16 @@ export default function Header() {
     <>
       <header className="site-header">
         <Logo />
+
+        {/* Wide screens: links in a row. Narrow screens: the Menu button below. */}
+        <nav className="header-nav" aria-label="Main">
+          {NAV_LINKS.map((l) => (
+            <NavLink key={l.to} to={l.to} end={l.to === '/'}>
+              {l.label}
+            </NavLink>
+          ))}
+        </nav>
+
         <button
           type="button"
           className="menu-toggle"
