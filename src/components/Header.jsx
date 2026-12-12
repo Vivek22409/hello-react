@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
-import { Feather, LogIn, Menu, Moon, Sun, X } from 'lucide-react'
+import { CircleUserRound, Feather, Menu, Moon, Sun, X } from 'lucide-react'
+import ProfileMenu from './ProfileMenu.jsx'
 import { SITE } from '../site.js'
 import { NAV_LINKS } from '../nav.js'
 import { useAuth } from '../auth/useAuth.js'
@@ -111,15 +112,10 @@ export default function Header() {
 
         <div className="header-auth">
           {user ? (
-            <>
-              <span className="header-user">Hi, {user.name.split(' ')[0]}</span>
-              <button type="button" className="button button-small button-ghost" onClick={handleLogOut}>
-                Log out
-              </button>
-            </>
+            <ProfileMenu user={user} onLogOut={handleLogOut} />
           ) : (
             <Link to="/login" className="button button-small">
-              <LogIn size={16} aria-hidden="true" />
+              <CircleUserRound size={17} aria-hidden="true" />
               Log in
             </Link>
           )}

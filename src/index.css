@@ -11,7 +11,8 @@
   --shadow: 0 18px 40px rgba(15, 42, 68, 0.08);
   --on-ink: #ffffff; /* text on dark buttons */
   --chip-hover: #b7d8f4;
-  --header-bg: rgba(244, 249, 254, 0.85);
+  --header-bg: rgba(215, 234, 250, 0.94);
+  --header-line: #b9d8f1;
   --error-bg: #fdecec;
   --error-ink: #8a1f1f;
   color-scheme: light;
@@ -36,7 +37,8 @@
   --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
   --on-ink: #0c1826;
   --chip-hover: #2d5680;
-  --header-bg: rgba(12, 24, 38, 0.85);
+  --header-bg: rgba(24, 48, 74, 0.94);
+  --header-line: #2d5076;
   --error-bg: #3a1d24;
   --error-ink: #f5b5b5;
   color-scheme: dark;
@@ -263,6 +265,8 @@ ul {
   gap: 0.5rem;
   padding: 0.85rem clamp(0.5rem, 2vw, 1.25rem);
   background: var(--header-bg);
+  border-bottom: 1px solid var(--header-line);
+  box-shadow: 0 2px 14px rgba(15, 42, 68, 0.07);
   backdrop-filter: blur(10px);
 }
 
@@ -369,12 +373,6 @@ ul {
   align-items: center;
   gap: 0.75rem;
   margin-left: auto;
-}
-
-.header-user {
-  font-family: var(--font-display);
-  font-size: 0.95rem;
-  color: var(--ink-soft);
 }
 
 .button-small {
@@ -1064,10 +1062,6 @@ ul {
     top: 0.45rem;
     right: 0.6rem;
   }
-
-  .header-user {
-    display: none;
-  }
 }
 
 @media (max-width: 720px) {
@@ -1749,13 +1743,14 @@ ul {
   }
 
   .header-nav a:hover {
-    background: var(--surface-soft);
+    background: var(--accent-soft);
     color: var(--ink);
   }
 
   .header-nav a.active {
-    background: var(--accent-soft);
+    background: var(--surface);
     color: var(--ink);
+    box-shadow: 0 1px 4px rgba(15, 42, 68, 0.1);
   }
 
   /* The row replaces the Menu button and its full-screen menu. */
@@ -1764,22 +1759,146 @@ ul {
     display: none;
   }
 
-  .logo,
-  .header-user {
+  .logo {
     white-space: nowrap;
-  }
-
-  /* A long first name is shortened instead of squeezing the links. */
-  .header-user {
-    max-width: 9rem;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 }
 
-/* Smaller laptops: drop the "Hi, name" greeting so every link fits. */
-@media (min-width: 1100px) and (max-width: 1299px) {
-  .header-user {
+/* ---------- Header: profile button & account menu ---------- */
+.profile {
+  position: relative;
+}
+
+.profile-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.2rem 0.6rem 0.2rem 0.2rem;
+  border: 1px solid var(--header-line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.profile-button:hover {
+  background: var(--surface-soft);
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.avatar-large {
+  width: 42px;
+  height: 42px;
+  font-size: 0.95rem;
+}
+
+/* A long first name is shortened instead of squeezing the links. */
+.profile-name {
+  max-width: 8rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profile-chevron {
+  flex-shrink: 0;
+  color: var(--ink-soft);
+  transition: transform 0.2s;
+}
+
+.profile-button[aria-expanded='true'] .profile-chevron {
+  transform: rotate(180deg);
+}
+
+.profile-menu {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  right: 0;
+  width: min(270px, calc(100vw - 1.2rem));
+  padding: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 18px 40px rgba(15, 42, 68, 0.18);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+}
+
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.4rem;
+  padding: 0.6rem 0.6rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.profile-details {
+  display: grid;
+  min-width: 0;
+}
+
+.profile-details strong,
+.profile-details span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profile-details strong {
+  font-weight: 600;
+}
+
+.profile-details span {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.profile-menu a,
+.profile-logout {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.6rem;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.profile-menu a:hover,
+.profile-logout:hover {
+  background: var(--surface-soft);
+}
+
+.profile-menu svg {
+  color: var(--accent);
+}
+
+/* No room for the name next to the row of links, or on phones. */
+@media (max-width: 560px), (min-width: 1100px) and (max-width: 1299px) {
+  .profile-name {
     display: none;
   }
 }
