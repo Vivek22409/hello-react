@@ -11,13 +11,8 @@
     <path d="M80 90c5-2 9-2 13 0"/>
     <path d="M80 90c-5-2-9-2-13 0"/>
   </g>
-  <!-- Small seed clusters on the corners -->
+  <!-- Dots between motifs -->
   <g fill="#000" stroke="none">
-    <circle cx="0" cy="0" r="2"/><circle cx="160" cy="0" r="2"/><circle cx="0" cy="160" r="2"/><circle cx="160" cy="160" r="2"/>
-    <circle cx="80" cy="0" r="1.4"/><circle cx="80" cy="160" r="1.4"/><circle cx="0" cy="80" r="1.4"/><circle cx="160" cy="80" r="1.4"/>
-  </g>
-  <g>
-    <circle cx="0" cy="0" r="8" stroke-dasharray="1.5 4"/><circle cx="160" cy="0" r="8" stroke-dasharray="1.5 4"/>
-    <circle cx="0" cy="160" r="8" stroke-dasharray="1.5 4"/><circle cx="160" cy="160" r="8" stroke-dasharray="1.5 4"/>
+    <circle cx="80" cy="0" r="1.6"/><circle cx="80" cy="160" r="1.6"/><circle cx="0" cy="80" r="1.6"/><circle cx="160" cy="80" r="1.6"/>
   </g>
 </svg>

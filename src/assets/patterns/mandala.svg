@@ -23,11 +23,8 @@
   <use href="#small" transform="rotate(270 80 80)"/>
   <use href="#small" transform="rotate(315 80 80)"/>
   <circle cx="80" cy="80" r="40" stroke-dasharray="1.5 5"/>
-  <!-- Little four-petal flowers on the corners -->
-  <g id="corner">
-    <path d="M0 -9c-3 3-3 6 0 9 3-3 3-6 0-9z M0 9c-3-3-3-6 0-9 3 3 3 6 0 9z M-9 0c3-3 6-3 9 0-3 3-6 3-9 0z M9 0c-3-3-6-3-9 0 3 3 6 3 9 0z"/>
+  <!-- Dots between motifs -->
+  <g fill="#000" stroke="none">
+    <circle cx="80" cy="0" r="1.6"/><circle cx="80" cy="160" r="1.6"/><circle cx="0" cy="80" r="1.6"/><circle cx="160" cy="80" r="1.6"/>
   </g>
-  <use href="#corner" x="160"/>
-  <use href="#corner" y="160"/>
-  <use href="#corner" x="160" y="160"/>
 </svg>

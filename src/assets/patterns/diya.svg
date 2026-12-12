@@ -12,14 +12,8 @@
   <path d="M94 57l4-4"/>
   <path d="M61 70h-6"/>
   <path d="M99 70h6"/>
-  <!-- Stars on the corners and edges -->
-  <g id="star">
-    <path d="M0 -6v12M-6 0h12M-3.5 -3.5l7 7M3.5 -3.5l-7 7"/>
-  </g>
-  <use href="#star" x="160"/>
-  <use href="#star" y="160"/>
-  <use href="#star" x="160" y="160"/>
+  <!-- Dots between motifs -->
   <g fill="#000" stroke="none">
-    <circle cx="80" cy="0" r="1.5"/><circle cx="80" cy="160" r="1.5"/><circle cx="0" cy="80" r="1.5"/><circle cx="160" cy="80" r="1.5"/>
+    <circle cx="80" cy="0" r="1.6"/><circle cx="80" cy="160" r="1.6"/><circle cx="0" cy="80" r="1.6"/><circle cx="160" cy="80" r="1.6"/>
   </g>
 </svg>

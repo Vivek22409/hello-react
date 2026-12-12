@@ -1679,31 +1679,61 @@ ul {
    ========================================================= */
 :root {
   --pattern-ink: #2f7fc1;
-  --pattern-opacity: 0.11;
-  --pattern-size: 180px;
+  --pattern-opacity: 0.17;
+  --pattern-size: 220px;
+  --glow: rgba(190, 221, 247, 0.5);
+  --header-height: 66px;
 }
 
 :root[data-theme='dark'] {
   --pattern-ink: #6db3ee;
-  --pattern-opacity: 0.08;
+  --pattern-opacity: 0.12;
+  --glow: rgba(36, 78, 120, 0.3);
 }
 
+/* Soft glow of colour under the print. Starts below the sticky header. */
 .page-bg {
   position: fixed;
-  inset: 0;
+  inset: var(--header-height) 0 0;
   z-index: -1;
   pointer-events: none;
-  background-color: var(--pattern-ink);
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 0, var(--glow), transparent),
+    radial-gradient(ellipse 45% 55% at 0 100%, var(--glow), transparent),
+    radial-gradient(ellipse 45% 55% at 100% 100%, var(--glow), transparent);
+}
+
+/* The print is clearest in the side margins, lighter behind the text,
+   and eases in under the header. */
+.page-bg-print {
+  position: absolute;
+  inset: 0;
   opacity: var(--pattern-opacity);
-  -webkit-mask-image: var(--pattern), radial-gradient(ellipse at center, transparent 0%, #000 75%);
-  mask-image: var(--pattern), radial-gradient(ellipse at center, transparent 0%, #000 75%);
-  -webkit-mask-size: var(--pattern-size), 100% 100%;
-  mask-size: var(--pattern-size), 100% 100%;
-  -webkit-mask-repeat: repeat, no-repeat;
-  mask-repeat: repeat, no-repeat;
+  -webkit-mask-image: radial-gradient(ellipse 60% 85% at center, rgba(0, 0, 0, 0.3) 35%, #000 100%),
+    linear-gradient(transparent, #000 70px);
+  mask-image: radial-gradient(ellipse 60% 85% at center, rgba(0, 0, 0, 0.3) 35%, #000 100%),
+    linear-gradient(transparent, #000 70px);
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
   animation: page-bg-in 0.6s ease;
+}
+
+/* Two copies of the motif, the second shifted by half a tile, give the
+   staggered rows of block-printed cloth. The vertical offset keeps the
+   first row whole, clear of the header. */
+.page-bg-print::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--pattern-ink);
+  --half: calc(var(--pattern-size) / 2);
+  --drop: calc(var(--pattern-size) * 0.34);
+  -webkit-mask-image: var(--pattern), var(--pattern);
+  mask-image: var(--pattern), var(--pattern);
+  -webkit-mask-size: var(--pattern-size) var(--pattern-size);
+  mask-size: var(--pattern-size) var(--pattern-size);
+  -webkit-mask-position: 50% var(--drop), calc(50% + var(--half)) calc(var(--drop) + var(--half));
+  mask-position: 50% var(--drop), calc(50% + var(--half)) calc(var(--drop) + var(--half));
 }
 
 @keyframes page-bg-in {
@@ -1712,10 +1742,26 @@ ul {
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .page-bg-print {
+    animation: none;
+  }
+}
+
 @media (max-width: 560px) {
   :root {
-    --pattern-size: 130px;
+    --pattern-size: 150px;
+    --header-height: 84px;
   }
+}
+
+/* Solid tiles, so topic names never sit on top of the print. */
+.topic-tile {
+  background: var(--surface);
+}
+
+.topic-tile:hover {
+  background: var(--surface-soft);
 }
 
 /* ---------- Header links in a row (wide screens only) ---------- */
@@ -1901,4 +1947,13 @@ ul {
   .profile-name {
     display: none;
   }
+}
+
+/* The outlined hero button stays readable over the print. */
+.hero .button-ghost {
+  background: var(--surface);
+}
+
+.hero .button-ghost:hover {
+  background: var(--surface-soft);
 }

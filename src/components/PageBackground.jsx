@@ -22,11 +22,8 @@ export default function PageBackground() {
   const { pathname } = useLocation()
   const name = patternFor(pathname)
   return (
-    <div
-      className="page-bg"
-      data-pattern={name}
-      aria-hidden="true"
-      style={{ '--pattern': `url("${PATTERNS[name]}")` }}
-    />
+    <div className="page-bg" aria-hidden="true">
+      <div className="page-bg-print" data-pattern={name} style={{ '--pattern': `url("${PATTERNS[name]}")` }} />
+    </div>
   )
 }
