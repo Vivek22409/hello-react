@@ -935,21 +935,43 @@ ul {
   background: var(--surface);
 }
 
-/* ---------- Footer ---------- */
+/* ---------- Footer: a bar matching the header ---------- */
 .site-footer {
-  padding: 0 clamp(1rem, 3vw, 1.75rem) 3rem;
+  padding: 2.25rem clamp(1rem, 3vw, 1.75rem) 1.25rem;
+  border-top: 1px solid var(--header-line);
+  background: var(--header-bg);
 }
 
-.footer-grid {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
-  gap: 2rem;
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1.75rem 3rem;
   max-width: var(--max);
   margin: 0 auto;
 }
 
-.footer-grid .eyebrow:not(:first-child) {
-  margin-top: 2rem;
+.site-footer .eyebrow {
+  margin-bottom: 0.8rem;
+}
+
+.footer-colophon {
+  max-width: 400px;
+}
+
+.site-footer p {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--ink-soft);
+}
+
+.site-footer .footer-legal {
+  max-width: var(--max);
+  margin: 1.75rem auto 0;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--header-line);
+  font-size: 0.95rem;
+  text-align: center;
 }
 
 .social-row {
@@ -960,30 +982,29 @@ ul {
 .social-button {
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
-  border: 1px solid var(--line);
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--header-line);
   border-radius: 50%;
   background: var(--surface);
   color: var(--accent);
-  transition: background 0.2s;
+  transition: background 0.2s, color 0.2s;
 }
 
 .social-button:hover {
-  background: var(--accent-soft);
+  background: var(--accent);
+  color: var(--on-ink);
 }
 
-.footer-links li + li {
-  margin-top: 0.5rem;
+/* On short pages the footer still sits at the bottom of the screen. */
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
 }
 
-.footer-links a {
-  text-decoration: none;
-  transition: color 0.2s;
-}
-
-.footer-links a:hover {
-  color: var(--accent);
+.site-main {
+  flex: 1 0 auto;
 }
 
 /* ---------- Small screens ---------- */
@@ -1067,14 +1088,6 @@ ul {
 @media (max-width: 720px) {
   .hide-small {
     display: none;
-  }
-
-  .footer-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .footer-grid > :first-child {
-    grid-column: 1 / -1;
   }
 
   .topic-grid {
@@ -1956,4 +1969,17 @@ ul {
 
 .hero .button-ghost:hover {
   background: var(--surface-soft);
+}
+
+/* Phones: footer content is centred and stacked. */
+@media (max-width: 560px) {
+  .footer-inner {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .social-row {
+    justify-content: center;
+  }
 }
